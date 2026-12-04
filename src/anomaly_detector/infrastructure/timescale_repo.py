@@ -38,9 +38,9 @@ _LIST_COLUMNS = "id, series_id, ts, value, score, severity, detectors"
 def build_list_query(series_id: str | None, limit: int) -> tuple[str, list[Any]]:
     """Build list_recent SQL query and parameters."""
     if series_id is None:
-        sql = f"SELECT {_LIST_COLUMNS} FROM anomalies ORDER BY ts DESC, id DESC LIMIT %s"
+        sql = f"SELECT {_LIST_COLUMNS} FROM anomalies ORDER BY ts DESC, id DESC LIMIT %s"  # nosec B608
         return sql, [limit]
-    sql = f"SELECT {_LIST_COLUMNS} FROM anomalies WHERE series_id = %s ORDER BY ts DESC, id DESC LIMIT %s"
+    sql = f"SELECT {_LIST_COLUMNS} FROM anomalies WHERE series_id = %s ORDER BY ts DESC, id DESC LIMIT %s"  # nosec B608
     return sql, [series_id, limit]
 
 
